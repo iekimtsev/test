@@ -1,0 +1,19 @@
+[Unit]
+# Auto-generated, DO NOT EDIT
+Description=Service for snap application microk8s.daemon-apiserver-kicker
+Requires=snap-microk8s-8596.mount
+Wants=network.target
+After=snap-microk8s-8596.mount network.target snapd.apparmor.service
+X-Snappy=yes
+
+[Service]
+EnvironmentFile=-/etc/environment
+ExecStart=/usr/bin/snap run microk8s.daemon-apiserver-kicker
+SyslogIdentifier=microk8s.daemon-apiserver-kicker
+Restart=on-failure
+WorkingDirectory=/var/snap/microk8s/8596
+TimeoutStopSec=30
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

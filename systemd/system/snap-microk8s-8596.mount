@@ -1,0 +1,15 @@
+[Unit]
+Description=Mount unit for microk8s, revision 8596
+After=snapd.mounts-pre.target
+Before=snapd.mounts.target
+
+[Mount]
+What=/var/lib/snapd/snaps/microk8s_8596.snap
+Where=/snap/microk8s/8596
+Type=squashfs
+Options=nodev,ro,x-gdu.hide,x-gvfs-hide
+LazyUnmount=yes
+
+[Install]
+WantedBy=snapd.mounts.target
+WantedBy=multi-user.target
